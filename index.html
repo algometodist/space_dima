@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Космос · Бесконечность и тайны</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+      background: #0a0f1e;
+      color: #eef4ff;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Звёздный фон */
+    .stars-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -2;
+      background: radial-gradient(ellipse at 30% 40%, #1a2444 0%, #03050b 100%);
+    }
+
+    .stars-bg::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      background-image: 
+        radial-gradient(2px 2px at 15px 60px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 75px 340px, #fff, rgba(0,0,0,0)),
+        radial-gradient(3px 3px at 280px 80px, #f8e3a0, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 420px 520px, #fff, rgba(0,0,0,0)),
+        radial-gradient(4px 4px at 540px 180px, #c0d9f0, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 680px 40px, #fff, rgba(0,0,0,0)),
+        radial-gradient(3px 3px at 850px 380px, #f5e7b2, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 920px 620px, #fff, rgba(0,0,0,0)),
+        radial-gradient(4px 4px at 1100px 200px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 1280px 480px, #e0e0ff, rgba(0,0,0,0)),
+        radial-gradient(3px 3px at 1400px 100px, #fff, rgba(0,0,0,0));
+      background-size: 200px 200px;
+      background-repeat: repeat;
+      opacity: 0.7;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Навигация */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 0.75rem 0 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo i {
+      font-size: 2.2rem;
+      color: #b1c9ff;
+      filter: drop-shadow(0 0 8px #3f6ac0);
+    }
+
+    .logo h1 {
+      font-weight: 500;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff8e0, #c6dcff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .nav-links a {
+      color: #cddcff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #7aa5ff;
+      color: white;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3.5rem 1rem 4rem;
+      border-radius: 3rem;
+      margin: 2rem 0 1.5rem;
+      background: rgba(8, 14, 26, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(120, 160, 255, 0.15);
+    }
+
+    .hero h2 {
+      font-size: 3.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 20px #00000050;
+      background: linear-gradient(to right, #f0f5ff, #d6e4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      max-width: 750px;
+      color: #cbd5f0;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta span {
+      background: #1b2540b0;
+      padding: 0.5rem 1.4rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      backdrop-filter: blur(5px);
+      border: 1px solid #3f5b9b;
+    }
+
+    /* Секции */
+    .section-title {
+      font-size: 2.5rem;
+      margin: 3rem 0 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .section-title i {
+      color: #aac0ff;
+      font-size: 2.2rem;
+    }
+
+    /* Галерея */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .space-card {
+      background: rgba(18, 28, 46, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 30px -8px #00000080, 0 0 0 1px #2e4172 inset;
+      transition: transform 0.25s;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .space-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 28px 40px -12px #000000, 0 0 0 1px #5f7ec0 inset;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1.5rem 1.3rem 1.8rem;
+    }
+
+    .card-content h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+
+    /* Факты */
+    .fact-zone, .algoritmika-section, .telescope-section, .quiz-section {
+      margin: 4rem 0 3rem;
+      background: linear-gradient(145deg, #0e172f, #060b18);
+      border-radius: 48px;
+      padding: 2.5rem 2.8rem;
+      border: 1px solid #2e4a7a;
+      box-shadow: 0 20px 30px #0000004d;
+    }
+
+    .fact-card {
+      background: #0e162bb0;
+      border-radius: 36px;
+      padding: 2rem 2.5rem;
+      margin: 1.8rem 0 1.2rem;
+      border-left: 8px solid #ffc857;
+      backdrop-filter: blur(4px);
+    }
+
+    #factText {
+      font-size: 1.6rem;
+    }
+
+    .btn {
+      background: #20345e;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      border: 1px solid #6a8bcf;
+      box-shadow: 0 6px 0 #0e1a2b;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn:hover {
+      background: #2f4b8a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #0e1a2b;
+    }
+
+    /* Телескоп */
+    .telescope-viewer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .telescope-selector {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .galaxy-btn {
+      background: #1a2745;
+      border: 1px solid #4d71a8;
+      color: #e0ebff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .galaxy-btn.active {
+      background: #3f6ac0;
+      border-color: #aac0ff;
+      box-shadow: 0 0 15px #3f6ac0;
+    }
+
+    .telescope-image-container {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 0 30px #000000aa;
+      border: 2px solid #5f7ec0;
+    }
+
+    .telescope-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .telescope-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, #000000d0);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .zoom-controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 20px;
+    }
+
+    /* Викторина */
+    .quiz-box {
+      background: #0e162bb0;
+      border-radius: 36px;
+      padding: 2rem;
+    }
+
+    .question-text {
+      font-size: 1.8rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .option-btn {
+      background: #1f3155;
+      border: 1px solid #5d7eb0;
+      color: white;
+      padding: 1rem;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: left;
+      padding-left: 1.8rem;
+    }
+
+    .option-btn:hover {
+      background: #2f4b8a;
+    }
+
+    .option-btn.correct {
+      background: #1d7a4b;
+      border-color: #8effb2;
+    }
+
+    .option-btn.wrong {
+      background: #9e3b3b;
+      border-color: #ff8a8a;
+    }
+
+    .quiz-score {
+      font-size: 1.5rem;
+      text-align: right;
+    }
+
+    .quiz-restart {
+      margin-top: 1rem;
+    }
+
+    /* Алгоритмика */
+    .algo-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      background: #2b4480;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      border: 1px solid #9bb9ff;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid #31486c;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      color: #a0b5da;
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .options-grid { grid-template-columns: 1fr; }
+      .navbar { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="stars-bg"></div>
+<div class="container">
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <i class="fas fa-satellite"></i>
+        <h1>КОСМОС</h1>
+      </div>
+      <div class="nav-links">
+        <a href="#"><i class="fas fa-globe"></i> Главная</a>
+        <a href="#gallery"><i class="fas fa-image"></i> Галерея</a>
+        <a href="#facts"><i class="fas fa-lightbulb"></i> Факты</a>
+        <a href="#telescope"><i class="fas fa-binoculars"></i> Телескоп</a>
+        <a href="#quiz"><i class="fas fa-question-circle"></i> Викторина</a>
+        <a href="#algoritmika"><i class="fas fa-laptop-code"></i> Алгоритмика</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Бесконечность начинается здесь</h2>
+    <p>Откройте для себя тайны Вселенной: галактики, туманности, чёрные дыры и далёкие миры.</p>
+    <div class="hero-meta">
+      <span><i class="fas fa-calendar-alt"></i> 13,8 млрд лет</span>
+      <span><i class="fas fa-star"></i> 200 млрд галактик</span>
+      <span><i class="fas fa-temperature-high"></i> -270,45 °C</span>
+    </div>
+  </section>
+
+  <!-- ГАЛЕРЕЯ -->
+  <div id="gallery"></div>
+  <div class="section-title"><i class="fas fa-meteor"></i><span>Космическая галерея</span></div>
+  <div class="card-grid">
+    <div class="space-card"><img class="card-img" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600&auto=format&fit=crop" alt="Галактика"><div class="card-content"><h3>Андромеда</h3><p>Ближайшая к нам крупная спиральная галактика.</p></div></div>
+    <div class="space-card"><img class="card-img" src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&auto=format&fit=crop" alt="Земля"><div class="card-content"><h3>Голубая планета</h3><p>Единственное известное место с жизнью.</p></div></div>
+    <div class="space-card"><img class="card-img" src="https://images.unsplash.com/photo-1536700503339-1e4b06520771?w=600&auto=format&fit=crop" alt="Туманность"><div class="card-content"><h3>Туманность Ориона</h3><p>Звёздные ясли в 1344 св. годах.</p></div></div>
+    <div class="space-card"><img class="card-img" src="https://images.unsplash.com/photo-1464802686167-b939a6910659?w=600&auto=format&fit=crop" alt="Чёрная дыра"><div class="card-content"><h3>Гравитационный монстр</h3><p>Сверхмассивная чёрная дыра M87*.</p></div></div>
+  </div>
+
+  <!-- ФАКТЫ -->
+  <div id="facts"></div>
+  <div class="fact-zone">
+    <div class="fact-header"><h3><i class="fas fa-rocket"></i> Космический факт дня</h3><div class="fact-counter" id="factCounter">#1 / 12</div></div>
+    <div class="fact-card"><div id="factText">Загрузка...</div></div>
+    <div class="fact-actions">
+      <button class="btn" id="newFactBtn"><i class="fas fa-sync-alt"></i> Новый факт</button>
+      <button class="btn" id="shareFactBtn"><i class="fas fa-share-alt"></i> Поделиться</button>
+    </div>
+  </div>
+
+  <!-- ТЕЛЕСКОП (интерактивный) -->
+  <div id="telescope"></div>
+  <section class="telescope-section">
+    <div class="section-title"><i class="fas fa-binoculars"></i><span>Интерактивный телескоп</span></div>
+    <div class="telescope-viewer">
+      <div class="telescope-selector" id="galaxySelector"></div>
+      <div class="telescope-image-container">
+        <img id="telescopeImage" class="telescope-image" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&auto=format&fit=crop" alt="Галактика">
+        <div class="telescope-overlay">
+          <h3 id="galaxyName">Галактика Андромеды</h3>
+          <p id="galaxyDesc">Спиральная галактика, 2.5 млн св. лет</p>
+        </div>
+      </div>
+      <div class="zoom-controls">
+        <button class="btn" id="zoomInBtn"><i class="fas fa-search-plus"></i> Приблизить</button>
+        <button class="btn" id="zoomOutBtn"><i class="fas fa-search-minus"></i> Отдалить</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВИКТОРИНА -->
+  <div id="quiz"></div>
+  <section class="quiz-section">
+    <div class="section-title"><i class="fas fa-question-circle"></i><span>Космическая викторина</span></div>
+    <div class="quiz-box">
+      <div id="quizQuestion" class="question-text">Вопрос загружается...</div>
+      <div id="quizOptions" class="options-grid"></div>
+      <div class="quiz-score">Счёт: <span id="scoreDisplay">0</span> / <span id="totalQuestions">5</span></div>
+      <button class="btn quiz-restart" id="restartQuizBtn"><i class="fas fa-redo-alt"></i> Начать заново</button>
+    </div>
+  </section>
+
+  <!-- АЛГОРИТМИКА -->
+  <div id="algoritmika"></div>
+  <section class="algoritmika-section">
+    <div class="algo-title" style="display:flex;gap:15px;font-size:2rem;"><i class="fas fa-laptop-code"></i><h2>Алгоритмика — школа программирования</h2></div>
+    <div class="algo-description" style="background:#0e1a2b;padding:1.5rem;border-radius:32px;margin:1.5rem 0;">
+      <p><strong>Алгоритмика</strong> — международная школа программирования и математики для детей от 6 до 17 лет. Более 1 000 000 учеников в 90+ странах. Курсы по созданию игр, сайтов, приложений, подготовка к ОГЭ/ЕГЭ. Обучение в игровом формате на собственной платформе. Проект признан ЮНЕСКО.</p>
+    </div>
+    <a href="https://algoritmika.org/ru" target="_blank" class="algo-link-btn"><i class="fas fa-external-link-alt"></i> Перейти на algoritmika.org</a>
+  </section>
+
+  <footer>
+    <div>© 2025 Космический портал</div>
+    <div><i class="fab fa-twitter"></i><i class="fab fa-instagram"></i><i class="fab fa-github"></i></div>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- ФАКТЫ ----------
+    const factsDB = [
+      "Солнце составляет 99,86% массы всей Солнечной системы.",
+      "На Венере сутки длятся дольше, чем год: 243 земных дня против 225.",
+      "Одна чайная ложка нейтронной звезды весит около 6 миллиардов тонн.",
+      "Свет от Солнца до Земли идёт примерно 8 минут 20 секунд.",
+      "Вселенная расширяется с ускорением. Причина — тёмная энергия.",
+      "На спутнике Юпитера Ио более 400 действующих вулканов.",
+      "В Млечном Пути может быть от 100 до 400 миллиардов звёзд.",
+      "Сатурн плавал бы в воде: его плотность меньше плотности воды.",
+      "Самый большой астероид — Церера (диаметр ~940 км).",
+      "Температура в открытом космосе около -270,45 °C.",
+      "Сверхмассивная чёрная дыра Стрелец A* имеет массу ~4 млн солнц.",
+      "На Марсе находится вулкан Олимп высотой ~21,9 км."
+    ];
+    const factText = document.getElementById('factText');
+    const factCounter = document.getElementById('factCounter');
+    let currentFact = 0;
+    function updateFact(index) {
+      factText.textContent = factsDB[index];
+      factCounter.textContent = `#${index+1} / ${factsDB.length}`;
+    }
+    document.getElementById('newFactBtn').addEventListener('click', ()=>{
+      let newIdx = Math.floor(Math.random() * factsDB.length);
+      if (newIdx === currentFact && factsDB.length>1) newIdx = (newIdx+1)%factsDB.length;
+      currentFact = newIdx;
+      updateFact(currentFact);
+    });
+    document.getElementById('shareFactBtn').addEventListener('click', ()=>{
+      const fact = factsDB[currentFact];
+      navigator.clipboard?.writeText(`Космический факт: ${fact}`).then(()=>{
+        alert('✅ Факт скопирован!');
+      }).catch(()=> alert('📋 '+fact));
+    });
+    updateFact(Math.floor(Math.random()*factsDB.length));
+
+    // ---------- ТЕЛЕСКОП ----------
+    const galaxies = [
+      { name: 'Андромеда', desc: 'Спиральная галактика, 2.5 млн св. лет', img: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&auto=format&fit=crop' },
+      { name: 'Водоворот (M51)', desc: 'Взаимодействующая галактика, 23 млн св. лет', img: 'https://images.unsplash.com/photo-1506703719100-f0b3c20d1e89?w=800&auto=format&fit=crop' },
+      { name: 'Сомбреро', desc: 'Спиральная галактика с ярким ядром, 28 млн св. лет', img: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=800&auto=format&fit=crop' },
+      { name: 'Галактика Треугольника', desc: 'Третья по величине в Местной группе', img: 'https://images.unsplash.com/photo-1464802686167-b939a6910659?w=800&auto=format&fit=crop' }
+    ];
+    const selectorDiv = document.getElementById('galaxySelector');
+    const telescopeImg = document.getElementById('telescopeImage');
+    const galaxyNameEl = document.getElementById('galaxyName');
+    const galaxyDescEl = document.getElementById('galaxyDesc');
+    let currentGalaxy = 0;
+    let zoomLevel = 1;
+
+    function renderGalaxyButtons() {
+      selectorDiv.innerHTML = '';
+      galaxies.forEach((g, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'galaxy-btn' + (idx === currentGalaxy ? ' active' : '');
+        btn.textContent = g.name;
+        btn.addEventListener('click', () => {
+          currentGalaxy = idx;
+          updateTelescopeImage();
+          document.querySelectorAll('.galaxy-btn').forEach((b,i)=> b.classList.toggle('active', i===idx));
+        });
+        selectorDiv.appendChild(btn);
+      });
+    }
+    function updateTelescopeImage() {
+      const g = galaxies[currentGalaxy];
+      telescopeImg.src = g.img;
+      galaxyNameEl.textContent = g.name;
+      galaxyDescEl.textContent = g.desc;
+      telescopeImg.style.transform = `scale(${zoomLevel})`;
+    }
+    document.getElementById('zoomInBtn').addEventListener('click', ()=>{
+      zoomLevel = Math.min(2.0, zoomLevel + 0.2);
+      telescopeImg.style.transform = `scale(${zoomLevel})`;
+    });
+    document.getElementById('zoomOutBtn').addEventListener('click', ()=>{
+      zoomLevel = Math.max(1.0, zoomLevel - 0.2);
+      telescopeImg.style.transform = `scale(${zoomLevel})`;
+    });
+    renderGalaxyButtons();
+    updateTelescopeImage();
+
+    // ---------- ВИКТОРИНА ----------
+    const quizData = [
+      { question: 'Какая планета Солнечной системы самая большая?', options: ['Земля', 'Юпитер', 'Сатурн', 'Нептун'], correct: 1 },
+      { question: 'Сколько длится световой год?', options: ['Расстояние, которое свет проходит за год', 'Время полёта до Солнца', '365 дней', '1 парсек'], correct: 0 },
+      { question: 'Какая галактика ближайшая к Млечному Пути?', options: ['Туманность Андромеды', 'Галактика Треугольника', 'Большое Магелланово Облако', 'Сомбреро'], correct: 0 },
+      { question: 'Что такое чёрная дыра?', options: ['Область с очень сильной гравитацией', 'Планета без атмосферы', 'Потухшая звезда', 'Тёмная материя'], correct: 0 },
+      { question: 'Сколько планет в Солнечной системе (официально)?', options: ['7', '8', '9', '10'], correct: 1 }
+    ];
+    let currentQIndex = 0;
+    let score = 0;
+    let quizCompleted = false;
+    const questionEl = document.getElementById('quizQuestion');
+    const optionsDiv = document.getElementById('quizOptions');
+    const scoreSpan = document.getElementById('scoreDisplay');
+    const totalQSpan = document.getElementById('totalQuestions');
+    totalQSpan.textContent = quizData.length;
+
+    function loadQuestion(index) {
+      if (index >= quizData.length) {
+        showQuizResult();
+        return;
+      }
+      quizCompleted = false;
+      const q = quizData[index];
+      questionEl.textContent = q.question;
+      optionsDiv.innerHTML = '';
+      q.options.forEach((opt, optIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => handleAnswer(optIdx, btn));
+        optionsDiv.appendChild(btn);
+      });
+      scoreSpan.textContent = score;
+    }
+
+    function handleAnswer(selectedIdx, btn) {
+      if (quizCompleted) return;
+      const q = quizData[currentQIndex];
+      const isCorrect = (selectedIdx === q.correct);
+      if (isCorrect) {
+        score++;
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        // подсветить правильный
+        const allBtns = optionsDiv.querySelectorAll('.option-btn');
+        allBtns[q.correct].classList.add('correct');
+      }
+      // блокируем кнопки
+      optionsDiv.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+      quizCompleted = true;
+      scoreSpan.textContent = score;
+      // переход через 1.5 сек
+      setTimeout(() => {
+        currentQIndex++;
+        if (currentQIndex < quizData.length) {
+          loadQuestion(currentQIndex);
+        } else {
+          showQuizResult();
+        }
+      }, 1200);
+    }
+
+    function showQuizResult() {
+      questionEl.textContent = `Викторина завершена! Ваш счёт: ${score} из ${quizData.length}`;
+      optionsDiv.innerHTML = '';
+      const restartBtn = document.getElementById('restartQuizBtn');
+      restartBtn.style.display = 'inline-flex';
+    }
+
+    function restartQuiz() {
+      currentQIndex = 0;
+      score = 0;
+      quizCompleted = false;
+      scoreSpan.textContent = '0';
+      loadQuestion(0);
+      document.getElementById('restartQuizBtn').style.display = 'inline-flex';
+    }
+
+    document.getElementById('restartQuizBtn').addEventListener('click', restartQuiz);
+    loadQuestion(0);
+
+    // Плавная прокрутка для якорей
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === "#") return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Клавиши стрелок для фактов
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        currentFact = (currentFact + 1) % factsDB.length;
+        updateFact(currentFact);
+      } else if (e.key === 'ArrowLeft') {
+        currentFact = (currentFact - 1 + factsDB.length) % factsDB.length;
+        updateFact(currentFact);
+      }
+    });
+
+  })();
+</script>
+</body>
+</html>
